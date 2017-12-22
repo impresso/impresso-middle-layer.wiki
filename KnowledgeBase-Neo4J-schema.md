@@ -1,3 +1,16 @@
+Cypher statements to **create index and constraint**
+```
+CREATE CONSTRAINT ON (arc:archive) ASSERT arc.uid  IS UNIQUE
+CREATE CONSTRAINT ON (news:newspaper) ASSERT news.uid  IS UNIQUE
+CREATE CONSTRAINT ON (iss:issue) ASSERT iss.uid  IS UNIQUE
+CREATE CONSTRAINT ON (pag:page) ASSERT pag.uid  IS UNIQUE
+CREATE CONSTRAINT ON (art:article) ASSERT art.uid  IS UNIQUE
+CREATE INDEX ON :entity(Project)
+CREATE INDEX ON :article(Project)
+CREATE INDEX ON :entity(df)
+```
+
+Which should result after `:schema` cypher query
 ```
 Indexes
    ON :article(Project) ONLINE 
