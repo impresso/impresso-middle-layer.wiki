@@ -12,7 +12,7 @@ So, `GET /<service-name>/<id>` correspond to the `async get(id)` class method, P
 ### 3. Apply global hooks, then service-specific before hooks
 The global hooks are specified in [app.hooks.js](https://github.com/impresso/impresso-middle-layer/blob/master/src/app.hooks.js), while other hooks are registered in each service hook module. 
 
-The [validate()](https://github.com/impresso/impresso-middle-layer/blob/master/src/hooks/params.js#L221) hook is a common hook used to validate POST data and GET params, while [queryWithCommonParams()](https://github.com/impresso/impresso-middle-layer/blob/master/src/hooks/params.jsL282) verifies pagination parameters and adds the current authentified user, if any, to the current `context` (as `_exec_user_uid`).
+The [validate()](https://github.com/impresso/impresso-middle-layer/blob/master/src/hooks/params.js#L221) hook is a common hook used to validate POST data and GET params, while [queryWithCommonParams()](https://github.com/impresso/impresso-middle-layer/blob/master/src/hooks/params.js#L282) verifies pagination parameters and adds the current authentified user, if any, to the current `context` (as `_exec_user_uid`).
 
 ### 4. Perform methods and run queries
 IML first database is neo4j: a Neo4JService class is able to run neo4J queries based on the cypher queries specified in each service cypher file, e.g. [articles.queries.cyp](https://github.com/impresso/impresso-middle-layer/blob/master/src/services/articles/articles.queries.cyp). We use the library [decypher](https://www.npmjs.com/package/decypher) to get a handy object out of this file: every CRUD request name has a specific name in the cypher file. 
